@@ -161,10 +161,16 @@ class TargetShooterGame {
         // Calculate accuracy
         const accuracy = this.shotsFired > 0 ? Math.round((this.targetsHit / this.shotsFired) * 100) : 0;
         
+        // Determine win/lose condition
+        const isWinner = this.targetsHit >= 40;
+        
         // Update game over screen
         document.getElementById('finalScore').textContent = this.score;
         document.getElementById('finalTargetsHit').textContent = this.targetsHit;
         document.getElementById('accuracy').textContent = accuracy + '%';
+        
+        // Update game result
+        this.updateGameResult(isWinner);
         
         this.showGameOverScreen();
         
@@ -471,6 +477,25 @@ class TargetShooterGame {
     
     hideGameOverScreen() {
         document.getElementById('gameOverScreen').classList.add('hidden');
+    }
+    
+    updateGameResult(isWinner) {
+        const gameOverContent = document.querySelector('.game-over-content');
+        const resultElement = document.getElementById('gameResult');
+        const linkElement = document.getElementById('winnerLink');
+        
+        if (isWinner) {
+            // Player won - show congratulations and link
+            resultElement.textContent = 'CONGRATULATIONS! YOU WIN!';
+            resultElement.style.color = '#4ecdc4';
+            linkElement.style.display = 'block';
+            linkElement.href = 'https://docs.google.com/presentation/d/18YR85QE_csaKCXwGf21bLEU4Fvfn-uRmYC_XkTGCu0Q/present?usp=sharing';
+        } else {
+            // Player lost
+            resultElement.textContent = 'GAME OVER - YOU LOSE!';
+            resultElement.style.color = '#ff4757';
+            linkElement.style.display = 'none';
+        }
     }
     
     gameLoop() {

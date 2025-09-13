@@ -39,10 +39,14 @@
         
         <div id="gameOverScreen" class="game-over-screen hidden">
             <div class="game-over-content">
-                <h2>Game Over!</h2>
+                <h2 id="gameResult">Game Over!</h2>
                 <p>Final Score: <span id="finalScore">0</span></p>
                 <p>Targets Hit: <span id="finalTargetsHit">0</span></p>
                 <p>Accuracy: <span id="accuracy">0%</span></p>
+                <p class="win-requirement">Need 40+ targets to win!</p>
+                <a id="winnerLink" class="winner-link" target="_blank" style="display: none;">
+                    🎉 Click here for your reward! 🎉
+                </a>
                 <button id="playAgainBtn" class="btn btn-primary">PLAY AGAIN</button>
             </div>
         </div>
@@ -51,7 +55,8 @@
             <h3>How to Play:</h3>
             <ul>
                 <li>Click on moving targets to shoot them</li>
-                <li>Hit as many targets as possible before time runs out</li>
+                <li><strong>Hit 40+ targets to WIN!</strong></li>
+                <li>Hit less than 40 targets and you lose</li>
                 <li>Different colored targets give different points</li>
                 <li>Red targets: 10 points</li>
                 <li>Blue targets: 20 points</li>
