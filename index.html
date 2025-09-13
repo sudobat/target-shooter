@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Target Shooter Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <div class="game-title">TARGET SHOOTER</div>
+            <div class="game-stats">
+                <div class="stat">
+                    <span class="stat-label">Score:</span>
+                    <span id="score" class="stat-value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Targets Hit:</span>
+                    <span id="targets-hit" class="stat-value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Time:</span>
+                    <span id="timer" class="stat-value">60</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-area">
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+            <div id="crosshair" class="crosshair"></div>
+        </div>
+        
+        <div class="game-controls">
+            <button id="startBtn" class="btn btn-primary">START GAME</button>
+            <button id="pauseBtn" class="btn btn-secondary" disabled>PAUSE</button>
+            <button id="resetBtn" class="btn btn-danger">RESET</button>
+        </div>
+        
+        <div id="gameOverScreen" class="game-over-screen hidden">
+            <div class="game-over-content">
+                <h2>Game Over!</h2>
+                <p>Final Score: <span id="finalScore">0</span></p>
+                <p>Targets Hit: <span id="finalTargetsHit">0</span></p>
+                <p>Accuracy: <span id="accuracy">0%</span></p>
+                <button id="playAgainBtn" class="btn btn-primary">PLAY AGAIN</button>
+            </div>
+        </div>
+        
+        <div id="instructions" class="instructions">
+            <h3>How to Play:</h3>
+            <ul>
+                <li>Click on moving targets to shoot them</li>
+                <li>Hit as many targets as possible before time runs out</li>
+                <li>Different colored targets give different points</li>
+                <li>Red targets: 10 points</li>
+                <li>Blue targets: 20 points</li>
+                <li>Gold targets: 50 points (rare)</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
