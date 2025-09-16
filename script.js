@@ -162,7 +162,7 @@ class TargetShooterGame {
         const accuracy = this.shotsFired > 0 ? Math.round((this.targetsHit / this.shotsFired) * 100) : 0;
         
         // Determine win/lose condition
-        const isWinner = this.targetsHit >= 40;
+        const isWinner = this.targetsHit >= 35;
         
         // Update game over screen
         document.getElementById('finalScore').textContent = this.score;
